@@ -115,7 +115,7 @@ innerMostY = (323, 356)
 # Open file
 root = tk.Tk()
 
-myImage = Image.open("VinylImages/spiral.png")
+myImage = Image.open("VinylImages/spiral_clean_crisp.png")
 
 myPhotoImage = ImageTk.PhotoImage(myImage)
 
