@@ -5,25 +5,38 @@ import tkinter as tk
 import time
 
 def DecideNextPixelPosition(currentXY, myImage):
-    x = currentXY[0]
-    y = currentXY[1]
+    print("Current location is", currentXY)
+    currentXPosition = currentXY[0]
+    currentYposition = currentXY[1]
     nextXY = currentXY
     # We need to look around the current position for the darkest pixel and
     # head that way. So let's gather the pixel values around the current position
     lookingPixelValue = 127
     resultValuesArray = []
     resultPositionsArray = []
-    arrayIndex = 0
-    for lookingX in range (x - 1, x + 1):
-        for lookingY in range (y - 1, y + 1):
-            if x != 0 and y != 0:
-                resultPositionsArray[arrayIndex] = (lookingX, lookingY)
-                resultValuesArray[arrayIndex] = myImage.getpixel((lookingX, lookingY))
-                arrayIndex += 1
+    for lookingX in range (currentXPosition - 1, currentXPosition + 2):
+        for lookingY in range (currentYposition - 1, currentYposition + 2):
+            if (lookingX, lookingY) != currentXY:
+                # if both positions are the same then we would have been looking at our current position!
+                print("looking in ", lookingX, lookingY)
+                resultPositionsArray.append((lookingX, lookingY))
+                resultValuesArray.append(myImage.getpixel((lookingX, lookingY)))
+            else:
+                print("Not looking in", lookingX, lookingY)
+
     # Now search for the darkest pixel!
+    print("Values are", resultValuesArray)
+    minValue = 255
+    minValueArrayIndex = 0
+
     for arrayIndex in range(0, len(resultValuesArray)):
-        if resultValuesArray[arrayIndex] == 0:
-            nextXY = resultPositionsArray[arrayIndex]
+        if resultValuesArray[arrayIndex] < minValue:
+            minValue = resultValuesArray[arrayIndex]
+            minValueArrayIndex = arrayIndex
+
+    nextXY = resultPositionsArray[minValueArrayIndex]
+
+    print("Chosen new location is", nextXY)
 
     return nextXY
 
@@ -66,7 +79,6 @@ else:
         panel.image = tkimage
         stylusXY = DecideNextPixelPosition(stylusXY, myImage)
         editImage.point(stylusXY, 255)
-        print(stylusXY)
         time.sleep(0.05)
         root.update_idletasks()
         root.update()
