@@ -4,11 +4,15 @@ from PIL import Image, ImageTk, ImageDraw
 import tkinter as tk
 import time
 
+
+
 def DecideNextPixelPosition(currentXY, myImage):
     print("Current location is", currentXY)
     currentXPosition = currentXY[0]
     currentYposition = currentXY[1]
     nextXY = currentXY
+
+
     # We need to look around the current position for the darkest pixel and
     # head that way. So let's gather the pixel values around the current position
     lookingPixelValue = 127
@@ -62,12 +66,15 @@ panel.pack(side="bottom", fill="both", expand="yes")
 
 editImage = ImageDraw.Draw(myImage)
 
+
 # Check that is is a greyscale image
 if myImage.mode != "L":
     print("The image needs to be greyscale (mode L), not " + myImage.mode)
 else:
     imageSizeX = myImage.size[0]
     imageSizeY = myImage.size[1]
+
+
 
     print("Processing image of size %s pixels wide by %s pixels high, starting (from top left) at pixel x=%s, y=%s" % (imageSizeX, imageSizeY, startPosX, startPosY))
 
@@ -79,7 +86,7 @@ else:
         panel.image = tkimage
         stylusXY = DecideNextPixelPosition(stylusXY, myImage)
         editImage.point(stylusXY, 255)
-        time.sleep(0.05)
+        time.sleep(0.01)
         root.update_idletasks()
         root.update()
 
