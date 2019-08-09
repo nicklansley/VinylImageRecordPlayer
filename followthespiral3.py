@@ -5,16 +5,17 @@ from scipy.interpolate import UnivariateSpline
 import tkinter as tk
 import time
 
+vinylImage = "VinylImages/spiral_clean_crisp.png"
 stylusLocationArray = []
 
-def FindEstimaatedNextPosition():
+def FindEstimatedNextPosition():
     # Take the last 5 stylus positions and estimate the next
     global stylusLocationArray
 
     lengthArray = len(stylusLocationArray)
     counter = [1, 2, 3, 4, 5]
     last5Array = []
-    for element in range(lengthArray - 5, lengthArray):
+    for element in range(lengthArray - 5, lengthArray - 1):
         last5Array.append(stylusLocationArray[element])
 
     spl = UnivariateSpline(counter, last5Array)
@@ -25,10 +26,7 @@ def FindEstimaatedNextPosition():
 def CalcAffinity(currentXY, myImage):
     # We need to apply an 'affinity' to push the stylus in the correct direction.
     # To this we work out which of four quadrants in the image the stylus currently is:
-    # TL TopLeft    affinity to go right   y can be -1, 0, +1    x can be 0, 1
-    # TR TopRight   affinity to go down    y can be 0, 1,        x can be -1, 0, +1
-    # BR BotRight   affinity to go left    y can be -1, 0 , +1   x can be -1, 0
-    # BL BotLeft    affinity to go up      y can be -1, 0        x xan be -1, 0, +1
+
     imageSizeX = myImage.size[0]
     imageSizeY = myImage.size[1]
 
@@ -60,30 +58,24 @@ def DecideNextPixelPosition(currentXY, myImage):
     resultValuesArray = []
     resultPositionsArray = []
 
-    # We need to apply an 'affinity' to push the stylus in the correct direction.
-    # To this we work out which of four quadrants in the image the stylus currently is:
-    # TL TopLeft    affinity to go right   y can be -1, 0, +1    x can be 0, 1
-    # TR TopRight   affinity to go down    y can be 0, 1,        x can be -1, 0, +1
-    # BR BotRight   affinity to go left    y can be -1, 0 , +1   x can be -1, 0
-    # BL BotLeft    affinity to go up      y can be -1, 0        x xan be -1, 0, +1
     affinity = CalcAffinity(currentXY, myImage)
 
-    if affinity[0] == 'T' and affinity[1] == 'L':
+    if affinity[0] == 'B' and affinity[1] == 'R':
         minimumY = currentYPosition - 1
         maximumY = currentYPosition + 0
         minimumX = currentXPosition + 0
         maximumX = currentXPosition + 1
-    elif affinity[0] == 'T' and affinity[1] == 'R':
+    elif affinity[0] == 'B' and affinity[1] == 'L':
         minimumY = currentYPosition - 0
         maximumY = currentYPosition + 1
         minimumX = currentXPosition - 0
         maximumX = currentXPosition + 1
-    elif affinity[0] == 'B' and affinity[1] == 'L':
+    elif affinity[0] == 'T' and affinity[1] == 'R':
         minimumY = currentYPosition - 1
         maximumY = currentYPosition + 0
         minimumX = currentXPosition - 1
         maximumX = currentXPosition + 0
-    else: # affinity[0] == 'B' and affinity[1] == 'R':
+    else:  # affinity[0] == 'B' and affinity[1] == 'R':
         minimumY = currentYPosition - 0
         maximumY = currentYPosition + 1
         minimumX = currentXPosition - 1
@@ -116,8 +108,6 @@ def DecideNextPixelPosition(currentXY, myImage):
 
     nextXY = resultPositionsArray[minValueArrayIndex]
 
-    print("Chosen new location is", nextXY, "and estimate was", FindEstimaatedNextPosition())
-
     return nextXY
 
 
@@ -132,7 +122,7 @@ innerMostY = (323, 356)
 # Open file
 root = tk.Tk()
 
-myImage = Image.open("VinylImages/spiral_noisy_blurry.png")
+myImage = Image.open(vinylImage)
 
 myPhotoImage = ImageTk.PhotoImage(myImage)
 
@@ -162,6 +152,9 @@ else:
         stylusXY = DecideNextPixelPosition(stylusXY, myImage)
         editImage.point(stylusXY, 255)
         stylusLocationArray.append((stylusXY))
+        if stylusCounter > 10:
+            print("Chosen new location is", stylusXY, "and estimate was", FindEstimatedNextPosition())
+
         print(" ------------------")
         stylusCounter += 1
         #  time.sleep(0.01)
