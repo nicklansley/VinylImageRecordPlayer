@@ -2,32 +2,35 @@ from __future__ import print_function
 from tkinter import *
 from PIL import Image, ImageTk, ImageDraw
 from scipy.interpolate import UnivariateSpline
+import numpy
 import tkinter as tk
 import time
 
-vinylImage = "VinylImages/spiral_clean_crisp.png"
+# vinylImage = "VinylImages/spiral_clean_crisp_reduced_contrast.png"
+vinylImage = "VinylImages/spiral_noisy_blurry_scratches.png"
 stylusLocationArray = []
 
-def FindEstimatedNextPosition():
+def FindEstimatedNextPosition(stylusXY):
     # Take the last 5 stylus positions and estimate the next
     global stylusLocationArray
-
-    lengthArray = len(stylusLocationArray)
-    counter = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-    last10XArray = []
-    last10YArray = []
-    for element in range(lengthArray - 11, lengthArray - 1):
-        last10XArray.append(stylusLocationArray[element][0])
-        last10YArray.append(stylusLocationArray[element][1])
-
-    splX = UnivariateSpline(counter, last10XArray)
-    splY = UnivariateSpline(counter, last10YArray)
-
-    for x in splX(11):
-        estimatedX = x
-
-    for y in splY(11):
-        estimatedY = y
+    smoothingHistoryLookup = len(stylusLocationArray) - 1
+    if len(stylusLocationArray)  > 10:
+        lengthArray = len(stylusLocationArray)
+        counter = range(1, smoothingHistoryLookup)
+        last10XArray = []
+        last10YArray = []
+        for element in range(lengthArray - (smoothingHistoryLookup), lengthArray - 1):
+            last10XArray.append(stylusLocationArray[element][0])
+            last10YArray.append(stylusLocationArray[element][1])
+    
+        splX = UnivariateSpline(counter, last10XArray)
+        splY = UnivariateSpline(counter, last10YArray)
+    
+        estimatedX = int(round(numpy.min(splX(smoothingHistoryLookup + 2))))
+        estimatedY = int(round(numpy.min(splY(smoothingHistoryLookup + 2))))
+    else:
+        estimatedX = stylusXY[0]
+        estimatedY = stylusXY[1]
 
     return (estimatedX, estimatedY)
 
@@ -88,22 +91,22 @@ def DecideNextPixelPosition(currentXY, myImage):
         minimumY = currentYPosition - 0
         maximumY = currentYPosition + 1
         minimumX = currentXPosition - 1
-        maximumX = currentXPosition + 1
+        maximumX = currentXPosition + 0
 
-    print("Current location is", currentXY," and affinity is ", affinity)
-    print("looking in X from ", minimumX, "to", maximumX)
-    print("looking in Y from ", minimumY, "to", maximumY)
+    # print("Current location is", currentXY," and affinity is ", affinity)
+    # print("looking in X from ", minimumX, "to", maximumX)
+    # print("looking in Y from ", minimumY, "to", maximumY)
 
     # range 'to' value stops at 1 less the value provided so we must +1
     for lookingX in range(minimumX, maximumX + 1):
         for lookingY in range(minimumY, maximumY + 1):
             if (lookingX, lookingY) != currentXY:
                 # if both positions are the same then we would have been looking at our current position!
-                print("looking in ", lookingX, lookingY)
+                # print("looking in ", lookingX, lookingY)
                 resultPositionsArray.append((lookingX, lookingY))
                 resultValuesArray.append(myImage.getpixel((lookingX, lookingY)))
-            else:
-                print("Not looking in", lookingX, lookingY)
+            # else:
+                # print("Not looking in", lookingX, lookingY)
 
     # Now search for the darkest pixel!
     print("Values are", resultValuesArray, "and affinity is", affinity)
@@ -120,54 +123,80 @@ def DecideNextPixelPosition(currentXY, myImage):
     return nextXY
 
 
-print("Following the spiral!")
 
-startPosX = 300
-startPosY = 88
+def main():
+    print("Following the spiral!")
 
-innerMostX = (325, 361)
-innerMostY = (323, 356)
+    startPosX = 300
+    startPosY = 88
 
-# Open file
-root = tk.Tk()
+    innerMostX = (325, 361)
+    innerMostY = (323, 356)
 
-myImage = Image.open(vinylImage)
+    # Open file
+    root = tk.Tk()
 
-myPhotoImage = ImageTk.PhotoImage(myImage)
+    myImage = Image.open(vinylImage)
 
-panel = tk.Label(root, image=myPhotoImage)
-panel.pack(side="bottom", fill="both", expand="yes")
+    myPhotoImage = ImageTk.PhotoImage(myImage)
 
-editImage = ImageDraw.Draw(myImage)
+    panel = tk.Label(root, image=myPhotoImage)
+    panel.pack(side="bottom", fill="both", expand="yes")
 
-# Check that is is a greyscale image
-if myImage.mode != "L":
-    print("The image needs to be greyscale (mode L), not " + myImage.mode)
-else:
-    imageSizeX = myImage.size[0]
-    imageSizeY = myImage.size[1]
+    editImage = ImageDraw.Draw(myImage)
 
-    print("Processing image of size %s pixels wide by %s pixels high, starting (from top left) at pixel x=%s, y=%s" % (
-    imageSizeX, imageSizeY, startPosX, startPosY))
+    # Check that is is a greyscale image
+    if myImage.mode != "L":
+        print("The image needs to be greyscale (mode L), not " + myImage.mode)
+    else:
+        imageSizeX = myImage.size[0]
+        imageSizeY = myImage.size[1]
 
-    stylusXY = (startPosX, startPosY)
-    stylusCounter = 0
+        print(
+            "Processing image of size %s pixels wide by %s pixels high, starting (from top left) at pixel x=%s, y=%s" % (
+                imageSizeX, imageSizeY, startPosX, startPosY))
 
-    while True:
-        print(" ----- Stylus counter =", stylusCounter)
-        tkimage = ImageTk.PhotoImage(myImage)
-        panel.configure(image=tkimage)
-        panel.image = tkimage
-        stylusXY = DecideNextPixelPosition(stylusXY, myImage)
-        editImage.point(stylusXY, 255)
-        stylusLocationArray.append((stylusXY))
-        if stylusCounter > 10:
-            print("Chosen new location is", stylusXY, "and estimate was", FindEstimatedNextPosition())
+        imageObserveXY = (startPosX, startPosY)
+        stylusCounter = 0
 
-        print(" ------------------")
-        stylusCounter += 1
-        #  time.sleep(0.01)
-        root.update_idletasks()
-        root.update()
+        while True:
+            print(" ----- Stylus counter =", stylusCounter)
+            tkimage = ImageTk.PhotoImage(myImage)
+            panel.configure(image=tkimage)
+            panel.image = tkimage
 
-print("Completed!")
+            imageObserveXY = DecideNextPixelPosition(imageObserveXY, myImage)
+            estimateXY = FindEstimatedNextPosition(imageObserveXY)
+
+            if abs(imageObserveXY[0] - estimateXY[0]) < 5:
+                stylusX = imageObserveXY[0]
+            else:
+                stylusX = estimateXY[0]
+
+            if abs(imageObserveXY[1] - estimateXY[1]) < 5:
+                stylusY = imageObserveXY[1]
+            else:
+                stylusY = estimateXY[1]
+
+            stylusXY = (stylusX, stylusY)
+
+            editImage.point(stylusXY, 255)
+
+            print("Chosen new location is", imageObserveXY, "and estimate was", estimateXY, ", decision was", stylusXY)
+
+            stylusLocationArray.append(stylusXY)
+            # TODO If in estimate mode too long (Say a count of 20), back up the array to when the estimates started and go from there
+
+            print(" ------------------")
+            stylusCounter += 1
+            # if stylusCounter > 1180:
+            #    time.sleep(1.00)
+            root.update_idletasks()
+            root.update()
+
+    print("Completed!")
+
+
+if __name__ == '__main__':
+    main()
+

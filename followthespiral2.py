@@ -4,7 +4,8 @@ from PIL import Image, ImageTk, ImageDraw
 import tkinter as tk
 import time
 
-vinylImage = "VinylImages/spiral_clean_crisp.png"
+#  vinylImage = "VinylImages/spiral_noisy_blurry.png"
+vinylImage = "VinylImages/spiral_noisy_blurry_scratches.png"
 
 def CalcAffinity(currentXY, myImage):
 
@@ -63,7 +64,7 @@ def DecideNextPixelPosition(currentXY, myImage):
         minimumY = currentYPosition - 0
         maximumY = currentYPosition + 1
         minimumX = currentXPosition - 1
-        maximumX = currentXPosition + 1
+        maximumX = currentXPosition + 0
 
     print("Current location is", currentXY," and affinity is ", affinity)
     print("looking in X from ", minimumX, "to", maximumX)
