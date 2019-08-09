@@ -4,7 +4,7 @@ from PIL import Image, ImageTk, ImageDraw
 import tkinter as tk
 import time
 
-
+vinylImage = "VinylImages/spiral_clean_crisp.png"
 
 def DecideNextPixelPosition(currentXY, myImage):
     print("Current location is", currentXY)
@@ -57,7 +57,7 @@ innerMostY = (323, 356)
 # Open file
 root = tk.Tk()
 
-myImage = Image.open("VinylImages/spiral_clean_crisp.png")
+myImage = Image.open(vinylImage)
 
 myPhotoImage = ImageTk.PhotoImage(myImage)
 

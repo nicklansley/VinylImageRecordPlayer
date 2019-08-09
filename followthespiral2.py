@@ -4,7 +4,7 @@ from PIL import Image, ImageTk, ImageDraw
 import tkinter as tk
 import time
 
-
+vinylImage = "VinylImages/spiral_clean_crisp.png"
 def CalcAffinity(currentXY, myImage):
     # We need to apply an 'affinity' to push the stylus in the correct direction.
     # To this we work out which of four quadrants in the image the stylus currently is:
@@ -115,7 +115,7 @@ innerMostY = (323, 356)
 # Open file
 root = tk.Tk()
 
-myImage = Image.open("VinylImages/spiral_clean_crisp.png")
+myImage = Image.open(vinylImage)
 
 myPhotoImage = ImageTk.PhotoImage(myImage)
 
