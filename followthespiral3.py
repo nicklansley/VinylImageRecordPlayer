@@ -13,14 +13,23 @@ def FindEstimatedNextPosition():
     global stylusLocationArray
 
     lengthArray = len(stylusLocationArray)
-    counter = [1, 2, 3, 4, 5]
-    last5Array = []
-    for element in range(lengthArray - 5, lengthArray - 1):
-        last5Array.append(stylusLocationArray[element])
+    counter = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    last10XArray = []
+    last10YArray = []
+    for element in range(lengthArray - 11, lengthArray - 1):
+        last10XArray.append(stylusLocationArray[element][0])
+        last10YArray.append(stylusLocationArray[element][1])
 
-    spl = UnivariateSpline(counter, last5Array)
+    splX = UnivariateSpline(counter, last10XArray)
+    splY = UnivariateSpline(counter, last10YArray)
 
-    return spl(6)
+    for x in splX(11):
+        estimatedX = x
+
+    for y in splY(11):
+        estimatedY = y
+
+    return (estimatedX, estimatedY)
 
 
 def CalcAffinity(currentXY, myImage):
