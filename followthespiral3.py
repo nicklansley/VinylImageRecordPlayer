@@ -32,6 +32,10 @@ def FindEstimatedNextPosition(stylusXY):
         estimatedX = stylusXY[0]
         estimatedY = stylusXY[1]
 
+    '''
+    if len(stylusLocationArray) > 300:
+        stylusLocationArray = stylusLocationArray[1:]
+    '''
     return (estimatedX, estimatedY)
 
 
@@ -125,6 +129,7 @@ def DecideNextPixelPosition(currentXY, myImage):
 
 
 def main():
+    global stylusLocationArray
     print("Following the spiral!")
 
     startPosX = 300
@@ -156,8 +161,9 @@ def main():
             "Processing image of size %s pixels wide by %s pixels high, starting (from top left) at pixel x=%s, y=%s" % (
                 imageSizeX, imageSizeY, startPosX, startPosY))
 
-        imageObserveXY = (startPosX, startPosY)
+        stylusXY = (startPosX, startPosY)
         stylusCounter = 0
+        estimateModeCount = 0
 
         while True:
             print(" ----- Stylus counter =", stylusCounter)
@@ -165,32 +171,45 @@ def main():
             panel.configure(image=tkimage)
             panel.image = tkimage
 
-            imageObserveXY = DecideNextPixelPosition(imageObserveXY, myImage)
+            imageObserveXY = DecideNextPixelPosition(stylusXY, myImage)
             estimateXY = FindEstimatedNextPosition(imageObserveXY)
+
+            estimateModeFlag = False
 
             if abs(imageObserveXY[0] - estimateXY[0]) < 5:
                 stylusX = imageObserveXY[0]
             else:
-                stylusX = estimateXY[0]
+                stylusX = estimateXY[0] + int((estimateXY[0] - stylusX) / 2)
+                estimateModeFlag = True
 
             if abs(imageObserveXY[1] - estimateXY[1]) < 5:
                 stylusY = imageObserveXY[1]
             else:
-                stylusY = estimateXY[1]
+                stylusY = imageObserveXY[1] + int((estimateXY[1] - stylusY) / 2)
+                estimateModeFlag = True
+
+            if estimateModeFlag:
+                estimateModeCount += 1
 
             stylusXY = (stylusX, stylusY)
 
             editImage.point(stylusXY, 255)
 
-            print("Chosen new location is", imageObserveXY, "and estimate was", estimateXY, ", decision was", stylusXY)
+            print("Chosen new location is", imageObserveXY, "and estimate was", estimateXY, ", decision was", stylusXY, ", stylusLocationArray lenth = ", len(stylusLocationArray))
 
-            stylusLocationArray.append(stylusXY)
-            # TODO If in estimate mode too long (Say a count of 20), back up the array to when the estimates started and go from there
+            if estimateModeCount < 5:
+                stylusLocationArray.append(imageObserveXY)
+            else:
+                stylusLocationArray = []
+                estimateModeCount = 0
 
             print(" ------------------")
             stylusCounter += 1
-            # if stylusCounter > 1180:
-            #    time.sleep(1.00)
+
+            '''
+            if stylusCounter > 1180:
+                time.sleep(1.00)
+            '''
             root.update_idletasks()
             root.update()
 
