@@ -8,7 +8,10 @@ import time
 
 # vinylImage = "VinylImages/spiral_clean_crisp_reduced_contrast.png"
 vinylImage = "VinylImages/spiral_noisy_blurry_scratches.png"
+stylusTrackFile = "StylusTrackFiles/spiral_noisy_blurry_scratches.csv"
 stylusLocationArray = []
+innerMostX = (255,435)
+innerMostY = (239,434)
 
 def FindEstimatedNextPosition(stylusXY):
     # Take the last 5 stylus positions and estimate the next
@@ -113,7 +116,7 @@ def DecideNextPixelPosition(currentXY, myImage):
                 # print("Not looking in", lookingX, lookingY)
 
     # Now search for the darkest pixel!
-    print("Values are", resultValuesArray, "and affinity is", affinity)
+    # print("Values are", resultValuesArray, "and affinity is", affinity)
     minValue = 255
     minValueArrayIndex = 0
 
@@ -131,6 +134,9 @@ def DecideNextPixelPosition(currentXY, myImage):
 def main():
     global stylusLocationArray
     print("Following the spiral!")
+
+    stylusTrack = open(stylusTrackFile, "w")
+
 
     startPosX = 300
     startPosY = 88
@@ -165,8 +171,9 @@ def main():
         stylusCounter = 0
         estimateModeCount = 0
 
-        while True:
-            print(" ----- Stylus counter =", stylusCounter)
+        playFlag = True
+        while playFlag:
+            # print(" ----- Stylus counter =", stylusCounter)
             tkimage = ImageTk.PhotoImage(myImage)
             panel.configure(image=tkimage)
             panel.image = tkimage
@@ -195,7 +202,9 @@ def main():
 
             editImage.point(stylusXY, 255)
 
-            print("Chosen new location is", imageObserveXY, "and estimate was", estimateXY, ", decision was", stylusXY, ", stylusLocationArray lenth = ", len(stylusLocationArray))
+            stylusTrack.write(str(stylusX) + "," + str(stylusY) + "\n")
+
+            # print("Chosen new location is", imageObserveXY, "and estimate was", estimateXY, ", decision was", stylusXY, ", stylusLocationArray lenth = ", len(stylusLocationArray))
 
             if estimateModeCount < 5:
                 stylusLocationArray.append(imageObserveXY)
@@ -203,7 +212,7 @@ def main():
                 stylusLocationArray = []
                 estimateModeCount = 0
 
-            print(" ------------------")
+            # print(" ------------------")
             stylusCounter += 1
 
             '''
@@ -213,8 +222,14 @@ def main():
             root.update_idletasks()
             root.update()
 
-    print("Completed!")
+            # Stop playback when stylus reached inner ring
+            if stylusX > innerMostX[0] and stylusX < innerMostX[1] and stylusY > innerMostY[0] and stylusY < innerMostY[1]:
+                playFlag = False
+                print('Reached centre of disc')
 
+
+    print("Completed! Track saved to", stylusTrackFile)
+    stylusTrack.close()
 
 if __name__ == '__main__':
     main()
