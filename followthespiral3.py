@@ -7,8 +7,10 @@ import tkinter as tk
 import time
 
 # vinylImage = "VinylImages/spiral_clean_crisp_reduced_contrast.png"
-vinylImage = "VinylImages/spiral_noisy_blurry_scratches.png"
-stylusTrackFile = "StylusTrackFiles/spiral_noisy_blurry_scratches.csv"
+#vinylImage = "VinylImages/spiral_noisy_blurry_scratches.png"
+#stylusTrackFile = "StylusTrackFiles/spiral_noisy_blurry_scratches.csv"
+vinylImage = "/mnt/c/Users/nick/OneDrive/Documents/IdeaProjects/VinylImageRecordPlayer/VinylImages/spiral_noisy_blurry_scratches.png"
+stylusTrackFile = "/mnt/c/Users/nick/OneDrive/Documents/IdeaProjects/VinylImageRecordPlayer/StylusTrackFiles/spiral_noisy_blurry_scratches.csv"
 stylusLocationArray = []
 innerMostX = (255,435)
 innerMostY = (239,434)
@@ -100,10 +102,6 @@ def DecideNextPixelPosition(currentXY, myImage):
         minimumX = currentXPosition - 1
         maximumX = currentXPosition + 0
 
-    # print("Current location is", currentXY," and affinity is ", affinity)
-    # print("looking in X from ", minimumX, "to", maximumX)
-    # print("looking in Y from ", minimumY, "to", maximumY)
-
     # range 'to' value stops at 1 less the value provided so we must +1
     for lookingX in range(minimumX, maximumX + 1):
         for lookingY in range(minimumY, maximumY + 1):
@@ -112,8 +110,6 @@ def DecideNextPixelPosition(currentXY, myImage):
                 # print("looking in ", lookingX, lookingY)
                 resultPositionsArray.append((lookingX, lookingY))
                 resultValuesArray.append(myImage.getpixel((lookingX, lookingY)))
-            # else:
-                # print("Not looking in", lookingX, lookingY)
 
     # Now search for the darkest pixel!
     # print("Values are", resultValuesArray, "and affinity is", affinity)
@@ -199,12 +195,8 @@ def main():
                 estimateModeCount += 1
 
             stylusXY = (stylusX, stylusY)
-
             editImage.point(stylusXY, 255)
-
             stylusTrack.write(str(stylusX) + "," + str(stylusY) + "\n")
-
-            # print("Chosen new location is", imageObserveXY, "and estimate was", estimateXY, ", decision was", stylusXY, ", stylusLocationArray lenth = ", len(stylusLocationArray))
 
             if estimateModeCount < 5:
                 stylusLocationArray.append(imageObserveXY)
@@ -212,13 +204,8 @@ def main():
                 stylusLocationArray = []
                 estimateModeCount = 0
 
-            # print(" ------------------")
             stylusCounter += 1
 
-            '''
-            if stylusCounter > 1180:
-                time.sleep(1.00)
-            '''
             root.update_idletasks()
             root.update()
 
