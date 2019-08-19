@@ -173,9 +173,9 @@ def main():
 
         print(
             "Processing image of size %s pixels wide by %s pixels high, starting (from top left) at pixel x=%s, y=%s" % (
-                imageSizeX, imageSizeY, startPosX, startPosY))
+                imageSizeX, imageSizeY, startPointX, startPointY))
 
-        stylusXY = (startPosX, startPosY)
+        stylusXY = (startPointX, startPointY)
         stylusCounter = 0
         estimateModeCount = 0
 

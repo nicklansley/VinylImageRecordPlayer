@@ -1,12 +1,13 @@
 from scipy.interpolate import UnivariateSpline
 import numpy
-
-originalStylusTrackFile = "/mnt/c/Users/nick/OneDrive/Documents/IdeaProjects/VinylImageRecordPlayer/StylusTrackFiles/spiral_noisy_blurry_scratches.csv"
-smoothedStylusTrackFile = "/mnt/c/Users/nick/OneDrive/Documents/IdeaProjects/VinylImageRecordPlayer/StylusTrackFiles/spiral_noisy_blurry_scratches_smoothed.csv"
+import sys
 
 
 
 def main():
+    originalStylusTrackFile = sys.argv[1]
+    smoothedStylusTrackFile = sys.argv[2]
+
     indexArray = []
     xArray = []
     yArray = []

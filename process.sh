@@ -1,0 +1,3 @@
+python3 followthespiral_final.py VinylImages/spiral_noisy_blurry_scratches.png StylusTrackFiles/spiral_noisy_blurry_scratches.csv 255 435 239 434 300 88
+puthon3 smooththespiral.py StylusTrackFiles/spiral_noisy_blurry_scratches.csv StylusTrackFiles/spiral_noisy_blurry_scratches_smoothed.csv
+python3 followthespiral_final.py VinylImages/spiral_noisy_blurry_scratches.png tylusTrackFiles/spiral_noisy_blurry_scratches_smoothed.csv

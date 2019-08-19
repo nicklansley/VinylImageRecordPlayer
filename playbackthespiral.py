@@ -4,11 +4,11 @@ from PIL import Image, ImageTk, ImageDraw
 import tkinter as tk
 import time
 
-vinylImage = "/mnt/c/Users/nick/OneDrive/Documents/IdeaProjects/VinylImageRecordPlayer/VinylImages/spiral_noisy_blurry_scratches.png"
-stylusTrackFile = "/mnt/c/Users/nick/OneDrive/Documents/IdeaProjects/VinylImageRecordPlayer/StylusTrackFiles/spiral_noisy_blurry_scratches_smoothed.csv"
 
 def main():
-    print("Following the spiral!")
+    print("Playing back the spiral!")
+    vinylImage = sys.argv[1]
+    stylusTrackFile = sys.argv[2]
 
     root = tk.Tk()
     myImage = Image.open(vinylImage)
