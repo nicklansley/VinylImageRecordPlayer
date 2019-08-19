@@ -24,7 +24,7 @@ def main():
             yArray.append(y)
             indexArray.append(indexCounter)
             indexCounter += 1
-            if indexCounter % 100 == 0:
+            if indexCounter % 1000 == 0:
                 print(" ----- Reading data points", indexCounter)
 
     splX = UnivariateSpline(indexArray, xArray)
