@@ -36,7 +36,7 @@ def main():
             estimatedY = int(round(numpy.min(splY(playCounter))))
 
             outfile.write(str(estimatedX) + "," + str(estimatedY) + "\n")
-            if playCounter % 100 == 0:
+            if playCounter % 1000 == 0:
                 print(" ----- Writing data points", playCounter)
 
     print('Completed!')

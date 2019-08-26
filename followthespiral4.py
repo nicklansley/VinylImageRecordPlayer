@@ -145,6 +145,8 @@ def getParamaters():
 def main():
     global vinylImage, stylusTrackFile, innerMostX, innerMostY, startPointX, startPointY
     global stylusLocationArray
+    stylusX = 0
+    stylusY = 0
 
     print("Following the spiral!")
     getParamaters()
@@ -222,8 +224,7 @@ def main():
             root.update()
 
             # Stop playback when stylus reached inner ring
-            if stylusX > innerMostX[0] and stylusX < innerMostX[1] and stylusY > innerMostY[0] and stylusY < innerMostY[
-                1]:
+            if stylusX > innerMostX[0] and stylusX < innerMostX[1] and stylusY > innerMostY[0] and stylusY < innerMostY[1]:
                 playFlag = False
                 print('Reached centre of disc')
 
