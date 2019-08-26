@@ -1,7 +1,6 @@
 from __future__ import print_function
-from tkinter import *
-from PIL import Image, ImageTk, ImageDraw
-
+from PIL import Image, ImageDraw
+import sys
 def main():
     vinylImage = sys.argv[1]
     stylusTrackFile = sys.argv[2]

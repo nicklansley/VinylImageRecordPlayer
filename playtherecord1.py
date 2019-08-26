@@ -7,7 +7,7 @@ import tkinter as tk
 import time
 
 # vinylImage = "VinylImages/spiral_clean_crisp_reduced_contrast.png"
-vinylImage = "VinylImages/Humanoid Slam - 10Kpixel squared dust and scrath removal.png"
+vinylImage = "VinylImages/Humanoid_Slam.png"
 stylusTrackFile = "StylusTrackFiles/slam.csv"
 stylusLocationArray = []
 innerMostX = (2024, 8000)

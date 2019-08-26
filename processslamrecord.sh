@@ -1,0 +1,4 @@
+python3 followthespiral4_nodisplay.py VinylImages/Humanoid_Slam.png StylusTrackFiles/humanoid_slam.csv 2013 1914 7997 7964 2396 2284 VinylImages/Humanoid_Slam_stylus.png
+python3 smooththespiral.py StylusTrackFiles/humanoid_slam.csv StylusTrackFiles/humanoid_slam_smoothed.csv
+python3 playbackthespiral_nodisplay.py VinylImages/Humanoid_Slam.png StylusTrackFiles/humanoid_slam_smoothed.csv  VinylImages/Humanoid_Slam_stylus_smoothed.png
+

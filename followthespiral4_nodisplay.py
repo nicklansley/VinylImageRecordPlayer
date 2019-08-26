@@ -1,8 +1,8 @@
 from __future__ import print_function
-from tkinter import *
-from PIL import Image, ImageTk, ImageDraw
+from PIL import Image, ImageDraw
 from scipy.interpolate import UnivariateSpline
 import numpy
+import sys
 
 stylusLocationArray = []
 vinylImage = ""
@@ -211,6 +211,8 @@ def main():
                 estimateModeCount = 0
 
             stylusCounter += 1
+            if stylusCounter % 1000 == 0:
+                print("Stylus tracked a groove through", stylusCounter, "pixels")
 
             # Stop playback when stylus reached inner ring
             if stylusX > innerDiscTopLeft[0] and stylusY > innerDiscTopLeft[1] and stylusX < innerDiscBottomRight[0] and stylusY < innerDiscBottomRight[1]:
