@@ -9,8 +9,8 @@ import time
 # vinylImage = "VinylImages/spiral_clean_crisp_reduced_contrast.png"
 #vinylImage = "VinylImages/spiral_noisy_blurry_scratches.png"
 #stylusTrackFile = "StylusTrackFiles/spiral_noisy_blurry_scratches.csv"
-vinylImage = "/mnt/c/Users/nick/OneDrive/Documents/IdeaProjects/VinylImageRecordPlayer/VinylImages/spiral_noisy_blurry_scratches.png"
-stylusTrackFile = "/mnt/c/Users/nick/OneDrive/Documents/IdeaProjects/VinylImageRecordPlayer/StylusTrackFiles/spiral_noisy_blurry_scratches.csv"
+vinylImage = "VinylImages/spiral_noisy_blurry_scratches.png"
+stylusTrackFile = "StylusTrackFiles/spiral_noisy_blurry_scratches.csv"
 stylusLocationArray = []
 innerMostX = (255,435)
 innerMostY = (239,434)
