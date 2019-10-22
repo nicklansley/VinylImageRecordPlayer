@@ -53,6 +53,20 @@ def GetAudioValue(grooveArray):
     return sampleElement
 
 
+def DrawImage(videoFrameImage, vinylRotationCount, currentFrame, grooveArray, stylusY):
+    stylusX = int(grooveArray[0])
+    if vinylRotationCount == 1:
+        for drawX in range(grooveArray[1], grooveArray[2]):
+            videoFrameImage[stylusY, drawX] = [255, 255, 255]
+        videoFrameImage[stylusY, stylusX] = [0, 0, 255]
+        cv2.imwrite("VinylImages/frames/frame%d.jpg" % currentFrame, videoFrameImage)
+    else:
+        videoFrameImageDraw = cv2.imread("VinylImages/frames/frame%d.jpg" % currentFrame)
+        for drawX in range(grooveArray[1], grooveArray[2]):
+            videoFrameImageDraw[stylusY, drawX] = [255, 255, 255]
+        videoFrameImageDraw[stylusY, stylusX] = [0, 0, 255]
+        cv2.imwrite("VinylImages/frames/frame%d.jpg" % currentFrame, videoFrameImageDraw)
+
 # Set the stylus at an appropriate start position
 stylusX = 3032
 stylusY = 1923
@@ -96,7 +110,7 @@ if video_in.isOpened():
     f = wave.open(outgoingAudio, 'w')
     f.setnchannels(1) # mono
     f.setsampwidth(1) # 8-bits per sample (256 levels)
-    f.setframerate(frameCount * vertSampleLineLength)
+    f.setframerate(int(frameCount * 0.75 * vertSampleLineLength))
 
     while stylusX > stylusMinX:
         # remind the video to beginning
@@ -125,7 +139,7 @@ if video_in.isOpened():
                 stylusXAtStartOfFrame = 0
                 for verticalTrackY in range(stylusY, stylusY - vertSampleLineLength, -1):
                     grooveArray = FindCentreAndBoundariesOfCurrentGroove(videoFrameImage, stylusX, verticalTrackY)
-
+                    DrawImage(videoFrameImage, vinylRotationCount, currentFrame, grooveArray, verticalTrackY)
                     # Record the first X-position of the stylus in the frame as we will need to position it here
                     # to start the next frame:
                     if verticalTrackY == stylusY:
