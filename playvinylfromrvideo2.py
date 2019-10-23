@@ -139,7 +139,7 @@ if video_in.isOpened():
                 stylusXAtStartOfFrame = 0
                 for verticalTrackY in range(stylusY, stylusY - vertSampleLineLength, -1):
                     grooveArray = FindCentreAndBoundariesOfCurrentGroove(videoFrameImage, stylusX, verticalTrackY)
-                    DrawImage(videoFrameImage, vinylRotationCount, currentFrame, grooveArray, verticalTrackY)
+                    # DrawImage(videoFrameImage, vinylRotationCount, currentFrame, grooveArray, verticalTrackY)
                     # Record the first X-position of the stylus in the frame as we will need to position it here
                     # to start the next frame:
                     if verticalTrackY == stylusY:
